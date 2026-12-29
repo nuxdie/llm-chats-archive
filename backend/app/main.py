@@ -219,8 +219,8 @@ def message_row_id(cursor: sqlite3.Cursor) -> int:
 
 
 def fts_query(text: str) -> str:
-    tokens = re.findall(r"[A-Za-z0-9_]+", text)
-    return " ".join(tokens)
+    tokens = re.findall(r"\w+", text)
+    return " ".join(f'"{token}"' for token in tokens)
 
 
 def create_session(conn: sqlite3.Connection, request: Request) -> tuple[str, str]:
